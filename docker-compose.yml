@@ -1,0 +1,28 @@
+
+# Configuración del servicio AgendaTurnos.
+services:
+  agendaturnos:
+    # Construcción de la imagen mediante el Dockerfile.
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Nombre del contenedor.
+    container_name: agendaturnos
+
+    # Publicación del servicio en el puerto local 8080.
+    ports:
+      - "8080:80"
+
+    # Comprobación automática del funcionamiento del servicio.
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q --spider http://127.0.0.1/verificacion.html || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+    # Política de reinicio ante fallos.
+    restart: unless-stopped
